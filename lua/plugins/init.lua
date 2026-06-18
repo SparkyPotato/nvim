@@ -16,8 +16,6 @@ local plugins = {
 	require("plugins.lualine"),
 	require("plugins.indent"),
 	require("plugins.fzf"),
-	require("plugins.treesitter"),
-	require("plugins.treesitter-textobjects"),
 	require("plugins.neotree"),
 	require("plugins.ufo"),
 	require("plugins.bufferline"),

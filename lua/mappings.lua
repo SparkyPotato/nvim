@@ -63,11 +63,6 @@ local function set()
 	map("n", "<leader>pa", ":P4Add<CR>", { noremap = true, silent = true, desc = "[p]4 [a]dd" })
 	map("n", "<leader>pc", ":P4Checkout<CR>", { noremap = true, silent = true, desc = "[p]4 [c]heckout" })
 
-	-- Treesitter
-	local ts_repeat_move = require "nvim-treesitter.textobjects.repeatable_move"
-	map({ "n", "x", "o" }, ";", ts_repeat_move.repeat_last_move)
-	map({ "n", "x", "o" }, ",", ts_repeat_move.repeat_last_move_opposite)
-
 	vim.api.nvim_create_user_command("Format", function(args)
 		local range = nil
 		if args.count ~= -1 then

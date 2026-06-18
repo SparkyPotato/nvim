@@ -10,4 +10,4 @@ return {
 		},
 		on_attach = require("mappings").git,
 	},
-  }
+}

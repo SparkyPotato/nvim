@@ -1,10 +1,9 @@
 local function config()
-	local lspconfig = require("lspconfig")
 	require("mason").setup({ PATH = "append" })
 
 	local servers = {
 		clangd = {
-			cmd = { "verse-clangd" },
+			cmd = { "EpicClangd" },
 		},
 		rust_analyzer = {
 			settings = {
@@ -78,21 +77,18 @@ local function config()
 	}
 
 	local function setup(name)
-		lspconfig[name].setup {
+		vim.lsp.config(name, {
 			capabilities = capabilities,
 			on_attach = require("mappings").lsp,
 			settings = servers[name].settings,
 			cmd = servers[name].cmd,
 			filetypes = servers[name].files,
 			root_dir = servers[name].root_dir
-		}
+		})
+		vim.lsp.enable(name)
 	end
 
-	vim.filetype.add({
-		extension = {
-			slang = "slang"
-		}
-	})
+	vim.filetype.add({ extension = { slang = "slang" } })
 
 	for _, method in ipairs({ 'textDocument/diagnostic', 'workspace/diagnostic' }) do
 		local default_diagnostic_handler = vim.lsp.handlers[method]
