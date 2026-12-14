@@ -7,7 +7,8 @@ local function config()
 			},
 		},
 		files = {
-			fd_opts = [[--color=never --hidden --type f --type l -E .git -E .cache -E Intermediate -E Binaries -E target]]
+			-- NOTE: when `cmd` is set, fzf-lua ignores `rg_opts`/`fd_opts`, so all flags go here
+			cmd = [[rg --files --color=never --hidden -g "!.git" -g "!.jj" -g "!.cache" -g "!.idea" -g "!Binaries" -g "!Intermediate" -g "!Saved" -g "!DerivedDataCache"]],
 		}
 	}
 end
