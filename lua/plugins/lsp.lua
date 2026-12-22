@@ -20,9 +20,7 @@ local function config()
 							enable = true,
 						},
 					},
-					checkOnSave = {
-						command = "check",
-					},
+					checkOnSave = true,
 					completion = {
 						termSearch = {
 							fuel = 200,

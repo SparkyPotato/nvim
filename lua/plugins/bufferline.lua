@@ -1,6 +1,7 @@
 return {
 	"akinsho/bufferline.nvim",
-	commit = "73540cb95f8d95aa1af3ed57713c6720c78af915",
+	version = "*",
+	dependencies = "nvim-tree/nvim-web-devicons",
 	opts = {
 		options = {
 			mode = "tabs",
